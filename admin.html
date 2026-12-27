@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -93,10 +93,7 @@
   <div class="toggles">
     <div class="tg"><span>شريط البحث</span><button class="switch" id="tgSearch"></button></div>
     <div class="tg"><span>أقسام المنتجات</span><button class="switch" id="tgChips"></button></div>
-    <div class="tg"><span>علامة «مبدئي» على الأسعار</span><button class="switch" id="tgTag"></button></div>
-    <div class="tg"><span>شريط المعاينة فوق</span><button class="switch" id="tgBar"></button></div>
   </div>
-  <p class="hintline">اقفل «مبدئي» وشريط المعاينة لما تحط أسعارك الحقيقية.</p>
 
   <button class="export" id="export2">نزّل نسخة من المنتجات (products.json)</button>
 </section>
@@ -172,9 +169,9 @@
   </div>
 </div>
 
-<script src="data.js?v=6"></script>
-<script src="store.js?v=6"></script>
-<script src="publish.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="store.js?v=7"></script>
+<script src="publish.js?v=7"></script>
 <script>
   let products = loadProducts();
   let orders = loadOrders();
@@ -617,8 +614,6 @@
     const t = (id, on) => document.getElementById(id).classList.toggle("on", !!on);
     t("tgSearch", theme.showSearch);
     t("tgChips", theme.showChips);
-    t("tgTag", theme.showPriceTag);
-    t("tgBar", theme.showPreviewBar);
   }
 
   function renderPreview() {
@@ -639,8 +634,7 @@
     const second = products[1] || first;
     const card = (p) =>
       '<div class="pvc"><div class="pvi">' + (p.image ? '<img src="' + p.image + '" alt="" />' : "") + "</div>" +
-      '<div class="pvn">' + p.name + '</div><div class="pvp">' + egp(p.price) + " جنيه" +
-      (theme.showPriceTag ? '<i>مبدئي</i>' : "") + "</div>" +
+      '<div class="pvn">' + p.name + '</div><div class="pvp">' + egp(p.price) + " جنيه</div>" +
       '<div class="pvb">اطلب</div></div>';
     g.innerHTML = card(first) + card(second);
   }
@@ -663,7 +657,7 @@
   });
   document.getElementById("thTitle").addEventListener("input", (e) => setTheme({ title: e.target.value }));
   document.getElementById("thSub").addEventListener("input", (e) => setTheme({ subtitle: e.target.value }));
-  [["tgSearch", "showSearch"], ["tgChips", "showChips"], ["tgTag", "showPriceTag"], ["tgBar", "showPreviewBar"]].forEach(
+  [["tgSearch", "showSearch"], ["tgChips", "showChips"]].forEach(
     ([id, key]) => {
       document.getElementById(id).addEventListener("click", () => setTheme({ [key]: !theme[key] }));
     }
