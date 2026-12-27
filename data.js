@@ -23,8 +23,8 @@ const DEFAULT_THEME = {
   cardSize: "normal",
   showSearch: true,
   showChips: true,
-  showPriceTag: true,
-  showPreviewBar: true,
+  showPriceTag: false,
+  showPreviewBar: false,
   title: "موبايل · رسيفر · كمبيوتر",
   subtitle: "اختار اللي عاجبك وابعتهولي على واتساب. الدفع عند الاستلام.",
 };
