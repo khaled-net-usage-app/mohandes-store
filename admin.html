@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -170,9 +170,9 @@
   </div>
 </div>
 
-<script src="data.js?v=3"></script>
-<script src="store.js?v=3"></script>
-<script src="publish.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="store.js?v=4"></script>
+<script src="publish.js?v=4"></script>
 <script>
   let products = loadProducts();
   let orders = loadOrders();
@@ -364,7 +364,8 @@
   /* ---------- حالة النشر ---------- */
   const THEME_KEY = "mohandes_theme_v1";
   const DIRTY_KEY = "mohandes_dirty_v1";
-  const LAST_KEY = "mohandes_last_download_v1";
+  const LAST_KEY = "mohandes_last_publish_v1";
+  const DL_KEY = "mohandes_last_download_v1";
 
   const isDirty = () => { try { return localStorage.getItem(DIRTY_KEY) === "1"; } catch (e) { return false; } };
   const setDirty = (v) => { try { v ? localStorage.setItem(DIRTY_KEY, "1") : localStorage.removeItem(DIRTY_KEY); } catch (e) {} };
@@ -379,7 +380,8 @@
     const sub = document.getElementById("pubSub");
     const btn = document.getElementById("pubBtn");
     const cfg = getCfg();
-    const last = (() => { try { return localStorage.getItem(LAST_KEY); } catch (e) { return null; } })();
+    const lastPub = (() => { try { return localStorage.getItem(LAST_KEY); } catch (e) { return null; } })();
+    const lastDl = (() => { try { return localStorage.getItem(DL_KEY); } catch (e) { return null; } })();
 
     if (cfg && lastError) {
       title.textContent = "النشر مش ناجح";
@@ -395,7 +397,7 @@
         btn.textContent = "نشر على الموقع";
       } else {
         title.textContent = "الموقع منشور";
-        sub.textContent = last ? "آخر نشر: " + last : "كل حاجة على الموقع";
+        sub.textContent = lastPub ? "آخر نشر: " + lastPub : "كل حاجة على الموقع";
         btn.textContent = "تحديث المنشور";
       }
       return;
@@ -406,7 +408,7 @@
       btn.textContent = "نزّل نسخة";
     } else {
       title.textContent = "الملف جاهز";
-      sub.textContent = last ? "آخر نسخة نزّلتها: " + last : "نزّل الملف وابعتهولي على تليجرام";
+      sub.textContent = lastDl ? "آخر نسخة نزّلتها: " + lastDl : "نزّل الملف وابعتهولي على تليجرام";
       btn.textContent = "نزّل نسخة";
     }
   }
@@ -638,7 +640,7 @@
     a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
     a.download = "products.json";
     a.click();
-    try { localStorage.setItem(LAST_KEY, stamp()); } catch (e) {}
+    try { localStorage.setItem(DL_KEY, stamp()); } catch (e) {}
     setDirty(false);
     renderPub();
     const btn = document.getElementById("pubBtn");
@@ -647,7 +649,6 @@
     setTimeout(() => { btn.textContent = old === "اتنزّل ✓ ابعتهولي" ? "نزّل نسخة" : old; }, 2500);
   }
 
-  document.getElementById("pubBtn").onclick = download;
   document.getElementById("export").onclick = download;
   document.getElementById("export2").onclick = download;
 
