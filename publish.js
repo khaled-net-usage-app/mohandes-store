@@ -51,7 +51,7 @@ async function ghCheck(cfg) {
     encodeURIComponent(cfg.owner) +
     "/" +
     encodeURIComponent(cfg.repo);
-  const r = await fetch(url, { headers: ghHeaders(cfg) });
+  const r = await fetch(url, { headers: ghHeaders(cfg), cache: "no-store" });
   if (r.status === 401) throw new Error("التوكن غلط أو انتهت صلاحيته.");
   if (r.status === 404) throw new Error("مش لاقي الريبو. راجع اسم الحساب واسم الريبو.");
   if (!r.ok) throw new Error("GitHub رجّع خطأ (" + r.status + ").");
@@ -71,7 +71,10 @@ async function ghPublish(cfg, payload, message) {
   const branch = cfg.branch || "main";
 
   let sha = null;
-  const g = await fetch(api + "?ref=" + encodeURIComponent(branch), { headers: ghHeaders(cfg) });
+  const g = await fetch(api + "?ref=" + encodeURIComponent(branch) + "&t=" + Date.now(), {
+    headers: ghHeaders(cfg),
+    cache: "no-store",
+  });
   if (g.ok) {
     const j = await g.json();
     sha = j.sha;
@@ -88,11 +91,29 @@ async function ghPublish(cfg, payload, message) {
   };
   if (sha) body.sha = sha;
 
-  const p = await fetch(api, {
+  let p = await fetch(api, {
     method: "PUT",
     headers: { ...ghHeaders(cfg), "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+
+  // لو الملف اتغيّر في نفس اللحظة، بنجيب النسخة الجديدة ونحاول تاني مرة واحدة
+  if (p.status === 409) {
+    const g2 = await fetch(api + "?ref=" + encodeURIComponent(branch) + "&t=" + Date.now(), {
+      headers: ghHeaders(cfg),
+      cache: "no-store",
+    });
+    if (g2.ok) {
+      const j2 = await g2.json();
+      body.sha = j2.sha;
+      p = await fetch(api, {
+        method: "PUT",
+        headers: { ...ghHeaders(cfg), "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    }
+  }
+
   if (p.status === 401) throw new Error("التوكن غلط أو انتهت صلاحيته.");
   if (p.status === 403) throw new Error("التوكن مش عنده صلاحية كتابة على الريبو.");
   if (p.status === 409) throw new Error("الملف اتغيّر من مكان تاني. حاول تاني.");
