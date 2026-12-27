@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" sizes="32x32" href="fav-32.png" />
 <link rel="apple-touch-icon" href="fav-180.png" />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -29,12 +29,6 @@
 </header>
 
 <main class="wrap">
-
-  <!-- شريط المعاينة -->
-  <div class="preview-bar" id="previewBar">
-    <span class="pv-dot"></span>
-    <div><b>دي معاينة أولية.</b> الأسعار مبدئية، وعليها علامة «مبدئي». عدّلها من لوحة التحكم في دقيقة.</div>
-  </div>
 
   <!-- مقدمة -->
   <section class="hero">
@@ -91,8 +85,8 @@
   </div>
 </div>
 
-<script src="data.js?v=6"></script>
-<script src="store.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="store.js?v=7"></script>
 <script>
   let products = [];
   let cat = "الكل";
@@ -168,7 +162,7 @@
         <div class="body">
           <div class="nm">${p.name}</div>
           <div class="sp">${p.spec || p.model || ""}</div>
-          <div class="pr"><b>${egp(p.price)}</b><span>جنيه</span><i class="tag">مبدئي</i></div>
+          <div class="pr"><b>${egp(p.price)}</b><span>جنيه</span></div>
           <a class="order" href="${orderLink(p)}" target="_blank" rel="noopener">${waSvg} اطلب</a>
         </div>
       </article>`
@@ -207,12 +201,10 @@
     root.style.setProperty("--accent-soft", hexA(t.accent, 0.13));
     root.style.setProperty("--accent-deep", shadeHex(t.accent, 0.85));
     document.body.dataset.cards = t.cardSize || "normal";
-    document.body.dataset.priceTag = t.showPriceTag ? "on" : "off";
     document.getElementById("heroTitle").textContent = t.title || "";
     document.getElementById("heroSub").textContent = t.subtitle || "";
     document.querySelector(".search").style.display = t.showSearch ? "" : "none";
     document.getElementById("chips").style.display = t.showChips ? "" : "none";
-    document.getElementById("previewBar").style.display = t.showPreviewBar ? "" : "none";
   }
 
   function hexA(h, a) {
