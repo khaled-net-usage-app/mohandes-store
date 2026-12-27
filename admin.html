@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -138,15 +138,16 @@
 <div class="sheet-wrap" id="formWrap">
   <div class="sheet form">
     <div class="grab"></div>
-    <h2 style="font-size:17px;margin:0 0 2px">منتج جديد</h2>
-    <p style="font-size:12px;color:#757c87;margin:0 0 4px">ارفع الصورة، اكتب الاسم والسعر، وانشر.</p>
+    <div class="sheet-mode" id="formMode">منتج جديد</div>
+    <h2 id="formTitle" style="font-size:17px;margin:0 0 2px">منتج جديد</h2>
+    <p id="formSub" style="font-size:12px;color:#757c87;margin:0 0 4px">ارفع الصورة، اكتب الاسم والسعر، وانشر.</p>
 
     <label>صورة المنتج</label>
     <div class="pick" id="pick">
       <div class="pv" id="pv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>
       </div>
-      <div class="txt"><b>اختار صورة من الموبايل</b>أو اسحبها هنا. JPG أو PNG</div>
+      <div class="txt"><b id="pickTitle">اختار صورة من الموبايل</b><span id="pickHint">أو اسحبها هنا. JPG أو PNG</span></div>
     </div>
     <input type="file" id="file" accept="image/*" hidden />
 
@@ -166,17 +167,19 @@
     <input type="text" id="fSpec" placeholder="مثال: شحن 6 أمبير · متوافق SuperVOOC" />
 
     <button class="submit" id="publish">نشر المنتج</button>
-    <div class="hint">هيظهر على الموقع على طول بعد النشر.</div>
+    <button class="cancel-btn" id="formCancel">إلغاء</button>
+    <div class="hint" id="formHint">هيظهر على الموقع على طول بعد النشر.</div>
   </div>
 </div>
 
-<script src="data.js?v=4"></script>
-<script src="store.js?v=4"></script>
-<script src="publish.js?v=4"></script>
+<script src="data.js?v=6"></script>
+<script src="store.js?v=6"></script>
+<script src="publish.js?v=6"></script>
 <script>
   let products = loadProducts();
   let orders = loadOrders();
   let draftImg = "";
+  let editingId = null;
 
   document.getElementById("shopName").textContent = SHOP.name;
   document.title = "لوحة التحكم — " + SHOP.name;
@@ -209,6 +212,7 @@
         </div>
         <div class="acts">
           <button class="switch${p.published ? " on" : ""}" data-act="toggle" aria-label="نشر"></button>
+          <button class="mini edit" data-act="edit">تعديل</button>
           <button class="mini" data-act="del">حذف</button>
         </div>
       </div>`
@@ -222,6 +226,14 @@
     const p = products.find((x) => x.id === row.dataset.id);
     if (!p) return;
     const act = e.target.closest("[data-act]");
+    if (act && act.dataset.act === "edit") {
+      openProductSheet(p.id);
+      return;
+    }
+    if (!act && !e.target.closest(".price") && !e.target.closest(".switch")) {
+      openProductSheet(p.id);
+      return;
+    }
     if (act && act.dataset.act === "toggle") {
       p.published = !p.published;
       saveProducts(products);
@@ -299,39 +311,99 @@
   const formWrap = document.getElementById("formWrap");
   const fileInput = document.getElementById("file");
 
-  function fillCats() {
+  function fillCats(selected) {
     const base = (SHOP.categories || []).slice();
     const extra = Array.from(new Set(products.map((p) => p.category))).filter((c) => base.indexOf(c) < 0);
     const cats = base.concat(extra);
+    if (selected && cats.indexOf(selected) < 0) cats.push(selected);
     const sel = document.getElementById("fCat");
     sel.innerHTML = cats.map((c) => `<option value="${c}">${c}</option>`).join("") +
       '<option value="__new">+ قسم جديد…</option>';
+    if (selected) sel.value = selected;
   }
 
-  document.getElementById("addBtn").onclick = () => {
-    draftImg = "";
-    document.getElementById("pv").innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>';
-    ["fName", "fModel", "fPrice", "fSpec"].forEach((id) => (document.getElementById(id).value = ""));
-    fillCats();
+  const PLACEHOLDER =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>';
+
+  /* شيت واحد بيشتغل للإضافة والتعديل */
+  function openProductSheet(id) {
+    editingId = id || null;
+    const p = editingId ? products.find((x) => x.id === editingId) : null;
+    draftImg = p ? p.image : "";
+
+    const mode = document.getElementById("formMode");
+    mode.textContent = p ? "بتعدل منتج موجود" : "منتج جديد";
+    mode.className = "sheet-mode" + (p ? " edit" : "");
+    document.getElementById("formTitle").textContent = p ? p.name : "منتج جديد";
+    document.getElementById("formSub").textContent = p
+      ? "أي حاجة تغيّرها هنا بتحل مكان القديمة. الصورة كمان: الجديدة بتشيل القديمة خالص."
+      : "ارفع الصورة، اكتب الاسم والسعر، وانشر.";
+
+    document.getElementById("pv").innerHTML = p && p.image ? '<img src="' + p.image + '" alt="" />' : PLACEHOLDER;
+    document.getElementById("pickTitle").textContent = p ? "غيّر الصورة" : "اختار صورة من الموبايل";
+    document.getElementById("pickHint").textContent = p ? "اضغط واختار صورة تانية" : "أو اسحبها هنا. JPG أو PNG";
+
+    document.getElementById("fName").value = p ? p.name : "";
+    document.getElementById("fModel").value = p ? p.model || "" : "";
+    document.getElementById("fPrice").value = p ? p.price : "";
+    document.getElementById("fSpec").value = p ? p.spec || "" : "";
+    fillCats(p ? p.category : null);
+
+    document.getElementById("publish").textContent = p ? "حفظ التعديل" : "نشر المنتج";
+    document.getElementById("formHint").textContent = p
+      ? "بعد الحفظ اضغط «نشر على الموقع» فوق عشان الزباين يشوفوا التعديل."
+      : "هيظهر على الموقع على طول بعد النشر.";
+
     formWrap.classList.add("open");
-  };
+  }
+
+  document.getElementById("addBtn").onclick = () => openProductSheet(null);
 
   document.getElementById("pick").onclick = () => fileInput.click();
+
+  /* بنصغّر الصورة قبل ما تتخزن، عشان الصفحة تفضل سريعة */
+  function shrinkImage(file, cb) {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const MAX = 900;
+        let w = im.naturalWidth, h = im.naturalHeight;
+        if (Math.max(w, h) > MAX) {
+          const s = MAX / Math.max(w, h);
+          w = Math.round(w * s);
+          h = Math.round(h * s);
+        }
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(im, 0, 0, w, h);
+        cb(c.toDataURL("image/jpeg", 0.82));
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
   fileInput.addEventListener("change", () => {
     const f = fileInput.files && fileInput.files[0];
     if (!f) return;
-    const r = new FileReader();
-    r.onload = () => {
-      draftImg = r.result;
+    shrinkImage(f, (data) => {
+      draftImg = data;
       document.getElementById("pv").innerHTML = '<img src="' + draftImg + '" alt="" />';
-    };
-    r.readAsDataURL(f);
+      document.getElementById("pickTitle").textContent = "الصورة الجديدة جاهزة";
+      document.getElementById("pickHint").textContent = "هتحل مكان القديمة بعد الحفظ";
+      fileInput.value = "";
+    });
   });
 
   formWrap.addEventListener("click", (e) => {
     if (e.target === formWrap) formWrap.classList.remove("open");
   });
+  document.getElementById("formCancel").onclick = () => formWrap.classList.remove("open");
 
   document.getElementById("publish").onclick = () => {
     const name = document.getElementById("fName").value.trim();
@@ -343,18 +415,26 @@
     if (!name) return document.getElementById("fName").focus();
     if (!price || price <= 0) return document.getElementById("fPrice").focus();
 
-    products.unshift({
-      id: "p" + Date.now(),
+    const fields = {
       name,
       model: document.getElementById("fModel").value.trim(),
       spec: document.getElementById("fSpec").value.trim(),
       category,
       price,
-      image: draftImg || "c7.jpg",
-      published: true,
-    });
+    };
+
+    if (editingId) {
+      const p = products.find((x) => x.id === editingId);
+      if (!p) return;
+      Object.assign(p, fields);
+      if (draftImg) p.image = draftImg;
+    } else {
+      products.unshift(Object.assign({ id: "p" + Date.now(), image: draftImg || "c7.jpg", published: true }, fields));
+    }
+
     saveProducts(products);
     formWrap.classList.remove("open");
+    editingId = null;
     renderProducts();
     stats();
     markDirty();
@@ -510,6 +590,7 @@
   }
 
   const COLORS = [
+    { v: "#173b56", n: "كحلي" },
     { v: "#f2811d", n: "برتقالي" },
     { v: "#2563eb", n: "أزرق" },
     { v: "#16a34a", n: "أخضر" },
