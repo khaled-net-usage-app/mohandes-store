@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T19:31:49.890Z",
+  "updatedAt": "2026-12-27T19:35:43.399Z",
   "theme": {
     "accent": "#f2811d",
     "cardSize": "normal",
@@ -17,7 +17,7 @@
       "model": "Covo C7",
       "spec": "شحن 6 أمبير · متوافق SuperVOOC",
       "category": "موبايل",
-      "price": 120,
+      "price": 50,
       "image": "c7.jpg",
       "published": true
     },
