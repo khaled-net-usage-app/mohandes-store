@@ -1003,3 +1003,35 @@ body[data-price-tag="off"] .card .tag { display: none; }
 .prow { cursor: pointer; }
 .mini.edit { color: #173b56; border-color: #cfdce8; background: #f2f6fa; }
 .pick .txt span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- استيراد المنتجات ---------- */
+.imp-pick{border:1.5px dashed var(--line);border-radius:14px;background:#fff;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.imp-pick svg{width:28px;height:28px;color:var(--accent)}
+.imp-pick b{font-size:13.5px}
+.imp-pick span{font-size:11.5px;color:var(--muted)}
+.imp-pick.drag{border-color:var(--accent);background:var(--accent-soft)}
+#impPaste{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13px;min-height:96px;resize:vertical;background:#fff;line-height:1.7}
+#impPaste:focus{outline:none;border-color:var(--accent)}
+.imp-msg{font-size:12.5px;margin:10px 0 0;line-height:1.7}
+.imp-msg.err{color:#b42318}
+.imp-msg.ok{color:#1c7c3f}
+.imp-table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:12px}
+.imp-table th,.imp-table td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:right;vertical-align:top}
+.imp-table th{font-size:11px;color:var(--muted);font-weight:600}
+.imp-table td.n{width:34px}
+.imp-table tr.bad td{color:#b42318}
+#impAdd{margin-top:6px}
+.ph-empty{display:grid;place-items:center;background:var(--surface)}
+.ph-ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9aa3ae}
+.ph-ph svg{width:26px;height:26px}
+.ph-ph i{font-size:11px;font-style:normal}
+.sheet .big.ph-empty{display:grid;place-items:center;background:var(--surface)}
+.prow .th.empty{display:grid;place-items:center;color:#9aa3ae}
+.prow .th.empty svg{width:18px;height:18px}
+
+.imp-opts{display:flex;flex-direction:column;gap:8px;margin:2px 0 10px}
+.imp-opt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+.imp-opt input[type=number]{width:64px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-family:inherit;font-size:13px;text-align:center}
+.imp-opt input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+.imp-q{display:inline-block;font-size:10px;padding:0 5px;border-radius:999px;background:#fdecec;color:#b42318}
+.card .pr b.onreq{font-size:13px;font-weight:700;color:var(--accent)}
