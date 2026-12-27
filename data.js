@@ -6,6 +6,7 @@
 const SHOP = {
   name: "متجر المهندس",
   tagline: "لخدمات الموبايل والكمبيوتر والشبكات والريسيفر والدش",
+  logo: "logo.png",
   // الأقسام اللي بتظهر في لوحة التحكم
   categories: ["موبايل", "رسيفر ودش", "كمبيوتر وشبكات"],
   hours: "من ٢ الظهر لـ ١١ بالليل",
@@ -18,7 +19,7 @@ const SHOP = {
 
 /* شكل المتجر الافتراضي — بيتغيّر من تاب «المظهر» في لوحة التحكم */
 const DEFAULT_THEME = {
-  accent: "#f2811d",
+  accent: "#173b56",
   cardSize: "normal",
   showSearch: true,
   showChips: true,
