@@ -372,12 +372,21 @@
   const stamp = () =>
     new Date().toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
+  let lastError = "";
+
   function renderPub() {
     const title = document.getElementById("pubTitle");
     const sub = document.getElementById("pubSub");
     const btn = document.getElementById("pubBtn");
     const cfg = getCfg();
     const last = (() => { try { return localStorage.getItem(LAST_KEY); } catch (e) { return null; } })();
+
+    if (cfg && lastError) {
+      title.textContent = "النشر مش ناجح";
+      sub.textContent = lastError;
+      btn.textContent = "حاول تنشر تاني";
+      return;
+    }
 
     if (cfg) {
       if (isDirty()) {
@@ -413,16 +422,16 @@
       await ghPublish(cfg, buildPayload(), "تحديث المتجر من لوحة التحكم");
       try { localStorage.setItem(LAST_KEY, stamp()); } catch (e) {}
       setDirty(false);
+      lastError = "";
       renderPub();
+      document.getElementById("pubSub").textContent = "الموقع بياخد دقيقة عشان يتحدّث للزباين";
       btn.textContent = "اتنشر ✓";
-      setTimeout(() => { btn.disabled = false; renderPub(); }, 2200);
+      setTimeout(() => { btn.disabled = false; renderPub(); }, 2600);
     } catch (err) {
       btn.disabled = false;
       btn.textContent = old;
-      const msg = document.getElementById("cfgMsg");
-      msg.textContent = err.message;
-      msg.className = "cfg-msg bad";
-      document.getElementById("cfgWrap").classList.add("open");
+      lastError = err.message || "حاول تاني";
+      renderPub();
     }
   }
 
