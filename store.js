@@ -33,7 +33,7 @@ function orderLink(product) {
     "السلام عليكم 👋\n" +
     "عايز أطلب من " + SHOP.name + ":\n" +
     "• " + product.name + (product.model ? " (" + product.model + ")" : "") + "\n" +
-    "السعر: " + product.price + " جنيه\n" +
+    (product.price ? "السعر: " + product.price + " جنيه\n" : "") +
     "الطلب من الموقع";
   return "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(txt);
 }
