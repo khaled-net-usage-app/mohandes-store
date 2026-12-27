@@ -47,7 +47,7 @@ function egp(n) {
 /* بيانات الموقع المنشورة (لو موجودة). لو مفيش، بنرجع للنسخة المحلية. */
 async function loadPublished() {
   try {
-    const r = await fetch("products.json", { cache: "no-store" });
+    const r = await fetch("products.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) return null;
     const j = await r.json();
     if (j && Array.isArray(j.products)) return j;
