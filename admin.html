@@ -577,8 +577,41 @@
     }
   );
 
+  /* ---------- مزامنة الأسعار من الشاشة قبل النشر ---------- */
+  function syncPrices() {
+    let changed = false;
+    document.querySelectorAll("#plist .prow").forEach((row) => {
+      const inp = row.querySelector(".price");
+      if (!inp) return;
+      const p = products.find((x) => x.id === row.dataset.id);
+      if (!p) return;
+      const v = Math.max(0, Number(inp.value) || 0);
+      if (v > 0 && v !== p.price) {
+        p.price = v;
+        changed = true;
+      }
+    });
+    if (changed) saveProducts(products);
+    return changed;
+  }
+
+  // أي كتابة في خانة السعر بتتحفظ فورًا
+  document.getElementById("plist").addEventListener("input", (e) => {
+    if (!e.target.classList.contains("price")) return;
+    const row = e.target.closest(".prow");
+    const p = products.find((x) => x.id === row.dataset.id);
+    if (!p) return;
+    const v = Math.max(0, Number(e.target.value) || 0);
+    if (v > 0) {
+      p.price = v;
+      saveProducts(products);
+      markDirty();
+    }
+  });
+
   /* ---------- تنزيل ملف النشر ---------- */
   function buildPayload() {
+    syncPrices();
     return {
       updatedAt: new Date().toISOString(),
       theme: theme,
