@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T19:41:40.766Z",
+  "updatedAt": "2026-12-27T19:57:00.000Z",
   "theme": {
-    "accent": "#f2811d",
+    "accent": "#173b56",
     "cardSize": "normal",
     "showSearch": true,
     "showChips": true,
@@ -17,7 +17,7 @@
       "model": "Covo C7",
       "spec": "شحن 6 أمبير · متوافق SuperVOOC",
       "category": "موبايل",
-      "price": 500,
+      "price": 120,
       "image": "c7.jpg",
       "published": true
     },
@@ -27,7 +27,7 @@
       "model": "Covo C10",
       "spec": "شحن 60 واط · كابل مجدول متين",
       "category": "موبايل",
-      "price": 501,
+      "price": 150,
       "image": "c10.jpg",
       "published": true
     },
@@ -37,7 +37,7 @@
       "model": "Covo M12",
       "spec": "شاحن سريع 2A · معاه كابل ميكرو",
       "category": "موبايل",
-      "price": 500,
+      "price": 150,
       "image": "m12.jpg",
       "published": true
     },
