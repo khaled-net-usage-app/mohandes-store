@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14161a" />
+<title>لوحة التحكم — متجر المهندس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="admin-top">
+  <div class="in">
+    <div class="r1">
+      <div>
+        <h1>لوحة التحكم</h1>
+        <span id="shopName">متجر المهندس</span>
+      </div>
+      <a class="site-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+        شوف الموقع
+      </a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>منتج</span></div>
+      <div class="stat"><b id="stPub">0</b><span>منشور</span></div>
+      <div class="stat"><b id="stOrders">0</b><span>طلب جديد</span></div>
+    </div>
+
+    <div class="pubbar" id="pubbar">
+      <div class="pst">
+        <b id="pubTitle">لسه مش منشور على النت</b>
+        <span id="pubSub">اربط حساب GitHub مرة واحدة، وبعد كده النشر بزرار</span>
+      </div>
+      <button id="pubBtn">ربط ونشر</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="in">
+    <button class="tab on" data-tab="products">المنتجات</button>
+    <button class="tab" data-tab="orders">الطلبات <span class="dot" id="orderDot">2</span></button>
+  </div>
+</nav>
+
+<!-- المنتجات -->
+<section class="panel on" id="panel-products">
+  <div class="plist" id="plist"></div>
+  <button class="export" id="export">نزّل نسخة من المنتجات (data.js)</button>
+</section>
+
+<!-- الطلبات -->
+<section class="panel" id="panel-orders">
+  <div class="note">
+    الطلبات بتوصلك على واتساب على طول. اللي تحت ده اللي اتسجل من الموقع، عشان تشوفه في مكان واحد.
+  </div>
+  <div id="olist"></div>
+</section>
+
+<!-- زر إضافة منتج -->
+<div class="addbar" id="addbar">
+  <button id="addBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    أضف منتج جديد
+  </button>
+</div>
+
+<!-- شيت ربط GitHub -->
+<div class="sheet-wrap" id="cfgWrap">
+  <div class="sheet form">
+    <div class="grab"></div>
+    <h2 style="font-size:17px;margin:0 0 2px">ربط الموقع بحساب GitHub</h2>
+    <p style="font-size:12px;color:#757c87;margin:0 0 4px">مرة واحدة بس. التوكن بيتخزن على جهازك إنت ومش بيتبعت لحد.</p>
+
+    <label>اسم حساب GitHub</label>
+    <input type="text" id="cOwner" placeholder="khaled-net-usage-app" dir="ltr" style="text-align:left" />
+
+    <label>اسم الريبو</label>
+    <input type="text" id="cRepo" placeholder="mohandes-store" dir="ltr" style="text-align:left" />
+
+    <label>الفرع (branch)</label>
+    <input type="text" id="cBranch" placeholder="main" dir="ltr" style="text-align:left" />
+
+    <label>التوكن (Fine-grained token)</label>
+    <input type="password" id="cToken" placeholder="github_pat_..." dir="ltr" style="text-align:left" />
+
+    <div class="cfg-msg" id="cfgMsg"></div>
+
+    <button class="submit" id="cfgSave">حفظ واختبر الاتصال</button>
+    <div class="hint">الصلاحية المطلوبة: Contents — Read and write، على الريبو ده بس.</div>
+  </div>
+</div>
+
+<!-- شيت إضافة منتج -->
+<div class="sheet-wrap" id="formWrap">
+  <div class="sheet form">
+    <div class="grab"></div>
+    <h2 style="font-size:17px;margin:0 0 2px">منتج جديد</h2>
+    <p style="font-size:12px;color:#757c87;margin:0 0 4px">ارفع الصورة، اكتب الاسم والسعر، وانشر.</p>
+
+    <label>صورة المنتج</label>
+    <div class="pick" id="pick">
+      <div class="pv" id="pv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>
+      </div>
+      <div class="txt"><b>اختار صورة من الموبايل</b>أو اسحبها هنا. JPG أو PNG</div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden />
+
+    <label>اسم المنتج</label>
+    <input type="text" id="fName" placeholder="مثال: كابل Type-C شحن سريع 6A" />
+
+    <label>الموديل (اختياري)</label>
+    <input type="text" id="fModel" placeholder="مثال: Covo C7" />
+
+    <label>السعر بالجنيه</label>
+    <input type="number" id="fPrice" inputmode="numeric" placeholder="150" />
+
+    <label>القسم</label>
+    <select id="fCat"></select>
+
+    <label>وصف قصير (اختياري)</label>
+    <input type="text" id="fSpec" placeholder="مثال: شحن 6 أمبير · متوافق SuperVOOC" />
+
+    <button class="submit" id="publish">نشر المنتج</button>
+    <div class="hint">هيظهر على الموقع على طول بعد النشر.</div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="publish.js"></script>
+<script>
+  let products = loadProducts();
+  let orders = loadOrders();
+  let draftImg = "";
+
+  document.getElementById("shopName").textContent = SHOP.name;
+  document.title = "لوحة التحكم — " + SHOP.name;
+
+  /* ---------- إحصائيات ---------- */
+  function stats() {
+    document.getElementById("stTotal").textContent = products.length;
+    document.getElementById("stPub").textContent = products.filter((p) => p.published).length;
+    const n = orders.filter((o) => o.status === "new").length;
+    document.getElementById("stOrders").textContent = n;
+    const dot = document.getElementById("orderDot");
+    dot.textContent = n;
+    dot.style.display = n ? "grid" : "none";
+  }
+
+  /* ---------- قائمة المنتجات ---------- */
+  function renderProducts() {
+    document.getElementById("plist").innerHTML = products
+      .map(
+        (p) => `
+      <div class="prow${p.published ? "" : " off"}" data-id="${p.id}">
+        <div class="th"><img src="${p.image}" alt="" /></div>
+        <div class="mid">
+          <div class="nm">${p.name}</div>
+          <div class="sub">${p.category}${p.model ? " · " + p.model : ""}</div>
+          <div class="price-line">
+            <input type="number" class="price" value="${p.price}" inputmode="numeric" />
+            <em>جنيه</em>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="switch${p.published ? " on" : ""}" data-act="toggle" aria-label="نشر"></button>
+          <button class="mini" data-act="del">حذف</button>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  document.getElementById("plist").addEventListener("click", (e) => {
+    const row = e.target.closest(".prow");
+    if (!row) return;
+    const p = products.find((x) => x.id === row.dataset.id);
+    if (!p) return;
+    const act = e.target.closest("[data-act]");
+    if (act && act.dataset.act === "toggle") {
+      p.published = !p.published;
+      saveProducts(products);
+      renderProducts();
+      stats();
+      markDirty();
+    } else if (act && act.dataset.act === "del") {
+      products = products.filter((x) => x.id !== p.id);
+      saveProducts(products);
+      renderProducts();
+      stats();
+      markDirty();
+    }
+  });
+
+  document.getElementById("plist").addEventListener("change", (e) => {
+    if (!e.target.classList.contains("price")) return;
+    const row = e.target.closest(".prow");
+    const p = products.find((x) => x.id === row.dataset.id);
+    if (!p) return;
+    p.price = Math.max(0, Number(e.target.value) || 0);
+    saveProducts(products);
+    markDirty();
+  });
+
+  /* ---------- الطلبات ---------- */
+  const waSvg = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>';
+
+  function renderOrders() {
+    document.getElementById("olist").innerHTML = orders
+      .map(
+        (o) => `
+      <div class="order" data-id="${o.id}">
+        <div class="h">
+          <div>
+            <div class="c">${o.customer}</div>
+            <div class="t">${o.phone} · ${o.at}</div>
+          </div>
+          <span class="status ${o.status}">${o.status === "new" ? "جديد" : "تم التواصل"}</span>
+        </div>
+        <div class="it">${o.items}</div>
+        <div class="f">
+          <b>${egp(o.total)} جنيه</b>
+          <a class="wa-btn" href="${waLink("أهلاً " + o.customer + "، بخصوص طلبك من " + SHOP.name + ": " + o.items)}" target="_blank" rel="noopener">${waSvg} رد على واتساب</a>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  document.getElementById("olist").addEventListener("click", (e) => {
+    const chip = e.target.closest(".status");
+    if (!chip) return;
+    const box = e.target.closest(".order");
+    const o = orders.find((x) => x.id === box.dataset.id);
+    if (!o) return;
+    o.status = o.status === "new" ? "done" : "new";
+    saveOrders(orders);
+    renderOrders();
+    stats();
+  });
+
+  /* ---------- التابات ---------- */
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
+      document
+        .querySelectorAll(".panel")
+        .forEach((p) => p.classList.toggle("on", p.id === "panel-" + t.dataset.tab));
+      document.getElementById("addbar").style.display = t.dataset.tab === "products" ? "block" : "none";
+    });
+  });
+
+  /* ---------- فورم منتج جديد ---------- */
+  const formWrap = document.getElementById("formWrap");
+  const fileInput = document.getElementById("file");
+
+  function fillCats() {
+    const cats = Array.from(new Set(products.map((p) => p.category)));
+    const sel = document.getElementById("fCat");
+    sel.innerHTML = cats.map((c) => `<option value="${c}">${c}</option>`).join("") +
+      '<option value="__new">+ قسم جديد…</option>';
+  }
+
+  document.getElementById("addBtn").onclick = () => {
+    draftImg = "";
+    document.getElementById("pv").innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>';
+    ["fName", "fModel", "fPrice", "fSpec"].forEach((id) => (document.getElementById(id).value = ""));
+    fillCats();
+    formWrap.classList.add("open");
+  };
+
+  document.getElementById("pick").onclick = () => fileInput.click();
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      draftImg = r.result;
+      document.getElementById("pv").innerHTML = '<img src="' + draftImg + '" alt="" />';
+    };
+    r.readAsDataURL(f);
+  });
+
+  formWrap.addEventListener("click", (e) => {
+    if (e.target === formWrap) formWrap.classList.remove("open");
+  });
+
+  document.getElementById("publish").onclick = () => {
+    const name = document.getElementById("fName").value.trim();
+    const price = Number(document.getElementById("fPrice").value);
+    let category = document.getElementById("fCat").value;
+    if (category === "__new") {
+      category = (prompt("اسم القسم الجديد؟") || "").trim() || "منتجات";
+    }
+    if (!name) return document.getElementById("fName").focus();
+    if (!price || price <= 0) return document.getElementById("fPrice").focus();
+
+    products.unshift({
+      id: "p" + Date.now(),
+      name,
+      model: document.getElementById("fModel").value.trim(),
+      spec: document.getElementById("fSpec").value.trim(),
+      category,
+      price,
+      image: draftImg || "c7.jpg",
+      published: true,
+    });
+    saveProducts(products);
+    formWrap.classList.remove("open");
+    renderProducts();
+    stats();
+    markDirty();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /* ---------- حالة النشر ---------- */
+  const DIRTY_KEY = "mohandes_dirty_v1";
+  const LAST_KEY = "mohandes_last_publish_v1";
+  const isDirty = () => { try { return localStorage.getItem(DIRTY_KEY) === "1"; } catch (e) { return false; } };
+  const markDirty = () => { try { localStorage.setItem(DIRTY_KEY, "1"); } catch (e) {} renderPub(); };
+  const clearDirty = () => { try { localStorage.removeItem(DIRTY_KEY); } catch (e) {} };
+
+  function renderPub() {
+    const cfg = getCfg();
+    const title = document.getElementById("pubTitle");
+    const sub = document.getElementById("pubSub");
+    const btn = document.getElementById("pubBtn");
+    if (!cfg) {
+      title.textContent = "لسه مش منشور على النت";
+      sub.textContent = "اربط حساب GitHub مرة واحدة، وبعد كده النشر بزرار";
+      btn.textContent = "ربط ونشر";
+      return;
+    }
+    if (isDirty()) {
+      title.textContent = "فيه تعديلات مش منشورة";
+      sub.textContent = "التعديلات محفوظة عندك بس. اضغط نشر عشان تظهر للزباين.";
+      btn.textContent = "نشر التعديلات";
+    } else {
+      const last = localStorage.getItem(LAST_KEY);
+      title.textContent = "الموقع متصل ومنشور";
+      sub.textContent = last ? "آخر نشر: " + last : cfg.owner + "/" + cfg.repo;
+      btn.textContent = "تحديث المنشور";
+    }
+  }
+
+  async function doPublish() {
+    const cfg = getCfg();
+    const btn = document.getElementById("pubBtn");
+    if (!cfg) {
+      document.getElementById("cfgWrap").classList.add("open");
+      return;
+    }
+    btn.disabled = true;
+    const old = btn.textContent;
+    btn.textContent = "بينشر…";
+    try {
+      const payload = {
+        updatedAt: new Date().toISOString(),
+        products: products.map((p) => ({
+          id: p.id, name: p.name, model: p.model, spec: p.spec,
+          category: p.category, price: p.price,
+          image: p.image,
+          published: p.published,
+        })),
+      };
+      await ghPublish(cfg, payload, "تحديث المنتجات من لوحة التحكم");
+      clearDirty();
+      try {
+        localStorage.setItem(
+          LAST_KEY,
+          new Date().toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+        );
+      } catch (e) {}
+      renderPub();
+      btn.textContent = "اتنشر ✓";
+      setTimeout(() => { btn.textContent = "تحديث المنشور"; btn.disabled = false; }, 2200);
+    } catch (err) {
+      btn.textContent = old;
+      btn.disabled = false;
+      document.getElementById("cfgMsg").textContent = err.message;
+      document.getElementById("cfgMsg").className = "cfg-msg bad";
+      document.getElementById("cfgWrap").classList.add("open");
+    }
+  }
+
+  document.getElementById("pubBtn").onclick = doPublish;
+  document.getElementById("pubbar").addEventListener("dblclick", () => {
+    const cfg = getCfg();
+    if (cfg) {
+      document.getElementById("cOwner").value = cfg.owner;
+      document.getElementById("cRepo").value = cfg.repo;
+      document.getElementById("cBranch").value = cfg.branch || "main";
+      document.getElementById("cToken").value = cfg.token;
+    }
+    document.getElementById("cfgWrap").classList.add("open");
+  });
+
+  document.getElementById("cfgWrap").addEventListener("click", (e) => {
+    if (e.target.id === "cfgWrap") e.target.classList.remove("open");
+  });
+
+  document.getElementById("cfgSave").onclick = async () => {
+    const owner = document.getElementById("cOwner").value.trim();
+    const repo = document.getElementById("cRepo").value.trim();
+    const branch = document.getElementById("cBranch").value.trim() || "main";
+    const token = document.getElementById("cToken").value.trim();
+    const msg = document.getElementById("cfgMsg");
+    if (!owner || !repo || !token) {
+      msg.textContent = "كمّل الحساب والريبو والتوكن.";
+      msg.className = "cfg-msg bad";
+      return;
+    }
+    const btn = document.getElementById("cfgSave");
+    btn.disabled = true;
+    btn.textContent = "بيختبر…";
+    msg.className = "cfg-msg";
+    msg.textContent = "";
+    try {
+      const info = await ghCheck({ owner, repo, branch, token });
+      setCfg({ owner, repo, branch, token });
+      msg.className = "cfg-msg good";
+      msg.textContent = "تمام، متصل بـ " + info.full_name;
+      renderPub();
+      setTimeout(() => {
+        document.getElementById("cfgWrap").classList.remove("open");
+        doPublish();
+      }, 700);
+    } catch (err) {
+      msg.className = "cfg-msg bad";
+      msg.textContent = err.message;
+    }
+    btn.disabled = false;
+    btn.textContent = "حفظ واختبر الاتصال";
+  };
+
+  /* ---------- تصدير ملف البيانات ---------- */
+  document.getElementById("export").onclick = () => {
+    const clean = products.map((p) => ({
+      id: p.id, name: p.name, model: p.model, spec: p.spec,
+      category: p.category, price: p.price,
+      image: p.image,
+      published: p.published,
+    }));
+    const body =
+      "const SEED_PRODUCTS = " + JSON.stringify(clean, null, 2) + ";\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/javascript" }));
+    a.download = "data-products.js";
+    a.click();
+  };
+
+  renderProducts();
+  renderOrders();
+  stats();
+  renderPub();
+
+  // ?tab=orders يفتح تاب الطلبات على طول
+  const t0 = new URLSearchParams(location.search).get("tab");
+  if (t0 === "orders") document.querySelector('.tab[data-tab="orders"]').click();
+</script>
+</body>
+</html>
