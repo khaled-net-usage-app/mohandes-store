@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" sizes="32x32" href="fav-32.png" />
 <link rel="apple-touch-icon" href="fav-180.png" />
-<link rel="stylesheet" href="styles.css?v=7" />
+<link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
@@ -85,8 +85,8 @@
   </div>
 </div>
 
-<script src="data.js?v=7"></script>
-<script src="store.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="store.js?v=8"></script>
 <script>
   let products = [];
   let cat = "الكل";
@@ -106,6 +106,9 @@
   document.getElementById("waFoot").href = waHref;
 
   const waSvg = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>';
+
+  const phSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6"/></svg>';
 
   function renderChips() {
     const base = (SHOP.categories || []).slice();
@@ -158,11 +161,15 @@
       .map(
         (p) => `
       <article class="card" data-id="${p.id}">
-        <div class="ph"><img src="${p.image}" alt="${p.name}" loading="lazy" /></div>
+        <div class="ph${p.image ? "" : " ph-empty"}">${
+          p.image
+            ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+            : `<span class="ph-ph">${phSvg}<i>الصورة قريبًا</i></span>`
+        }</div>
         <div class="body">
           <div class="nm">${p.name}</div>
           <div class="sp">${p.spec || p.model || ""}</div>
-          <div class="pr"><b>${egp(p.price)}</b><span>جنيه</span></div>
+          <div class="pr">${p.price ? `<b>${egp(p.price)}</b><span>جنيه</span>` : `<b class="onreq">السعر عند الطلب</b>`}</div>
           <a class="order" href="${orderLink(p)}" target="_blank" rel="noopener">${waSvg} اطلب</a>
         </div>
       </article>`
@@ -179,12 +186,24 @@
     if (!card) return;
     const p = products.find((x) => x.id === card.dataset.id);
     if (!p) return;
-    document.getElementById("sImg").src = p.image;
-    document.getElementById("sImg").alt = p.name;
+    const sImg = document.getElementById("sImg");
+    const sBig = sImg.parentElement;
+    if (p.image) {
+      sBig.classList.remove("ph-empty");
+      sImg.style.display = "";
+      sImg.src = p.image;
+      sImg.alt = p.name;
+    } else {
+      sBig.classList.add("ph-empty");
+      sImg.removeAttribute("src");
+      sImg.style.display = "none";
+    }
     document.getElementById("sName").textContent = p.name;
     document.getElementById("sModel").textContent = p.model || p.category;
     document.getElementById("sSpec").textContent = p.spec || "";
-    document.getElementById("sPrice").textContent = egp(p.price);
+    const sPrice = document.getElementById("sPrice");
+    sPrice.textContent = p.price ? egp(p.price) : "السعر عند الطلب";
+    sPrice.nextElementSibling.style.display = p.price ? "" : "none";
     document.getElementById("sOrder").onclick = () => window.open(orderLink(p), "_blank");
     wrap.classList.add("open");
   });
