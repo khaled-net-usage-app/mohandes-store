@@ -8,9 +8,10 @@
   --line-2: #eff1f5;
   --bg: #ffffff;
   --surface: #f4f6f8;
-  --accent: #f2811d;
-  --accent-deep: #d9600a;
-  --accent-soft: #fff3e6;
+  --accent: #173b56;
+  --accent-deep: #0f2b42;
+  --accent-soft: #e9eff5;
+  --gold: #c9a44c;
   --green: #12a150;
   --green-soft: #e7f8ee;
   --amber: #a85f06;
@@ -55,7 +56,7 @@ input, select, textarea { font: inherit; color: inherit; }
   content: "";
   display: block;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent) 55%, var(--accent));
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent) 60%, var(--gold));
 }
 .top-in {
   display: flex;
@@ -93,23 +94,25 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .mark.has-img {
   width: auto;
-  min-width: 40px;
-  max-width: 108px;
-  height: 40px;
+  min-width: 0;
+  max-width: 120px;
+  height: 44px;
   background: none;
   box-shadow: none;
   padding: 0;
-  border-radius: 10px;
-  overflow: hidden;
+  border-radius: 0;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .mark.has-img img {
   display: block;
   width: auto;
-  height: 40px;
-  max-width: 108px;
+  height: 44px;
+  max-width: none;
   object-fit: contain;
 }
-.mark.has-img.wide { min-width: 64px; }
 
 .icon-btn {
   width: 40px;
@@ -972,3 +975,31 @@ body[data-price-tag="off"] .card .tag { display: none; }
   color: #fff;
 }
 .pubcfg svg { width: 16px; height: 16px; }
+
+/* ---------- شيت تعديل المنتج ---------- */
+.sheet-mode {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+.sheet-mode.edit { color: #173b56; background: #e9eff5; border-color: #cfdce8; }
+.cancel-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.prow { cursor: pointer; }
+.mini.edit { color: #173b56; border-color: #cfdce8; background: #f2f6fa; }
+.pick .txt span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
