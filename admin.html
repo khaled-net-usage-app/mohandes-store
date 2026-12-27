@@ -32,10 +32,13 @@
 
     <div class="pubbar" id="pubbar">
       <div class="pst">
-        <b id="pubTitle">لسه مش منشور على النت</b>
-        <span id="pubSub">اربط حساب GitHub مرة واحدة، وبعد كده النشر بزرار</span>
+        <b id="pubTitle">عدّلت حاجة؟ نزّل الملف</b>
+        <span id="pubSub">بينزل جاهز — ابعتهولي على تليجرام وأنا أنشره على الموقع</span>
       </div>
-      <button id="pubBtn">ربط ونشر</button>
+      <button id="pubBtn">نزّل نسخة</button>
+      <button id="pubCfg" class="pubcfg" aria-label="إعداد النشر">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -43,6 +46,7 @@
 <nav class="tabs">
   <div class="in">
     <button class="tab on" data-tab="products">المنتجات</button>
+    <button class="tab" data-tab="appearance">المظهر</button>
     <button class="tab" data-tab="orders">الطلبات <span class="dot" id="orderDot">2</span></button>
   </div>
 </nav>
@@ -50,7 +54,51 @@
 <!-- المنتجات -->
 <section class="panel on" id="panel-products">
   <div class="plist" id="plist"></div>
-  <button class="export" id="export">نزّل نسخة من المنتجات (data.js)</button>
+  <button class="export" id="export">نزّل نسخة من المنتجات (products.json)</button>
+</section>
+
+<!-- المظهر -->
+<section class="panel" id="panel-appearance">
+
+  <div class="prev-wrap">
+    <div class="prev">
+      <div class="prev-head">
+        <span class="prev-mark">م</span>
+        <div><b id="pvTitle">كل إكسسوارات الموبايل</b><i id="pvSub">اختار وابعتهولي على واتساب</i></div>
+      </div>
+      <div class="prev-search" id="pvSearch">دوّر على منتج…</div>
+      <div class="prev-chips" id="pvChips"><span class="on">الكل</span><span>كابلات</span><span>شواحن</span></div>
+      <div class="prev-grid" id="pvGrid"></div>
+    </div>
+    <span class="prev-lbl">شكل المتجر</span>
+  </div>
+
+  <label class="fld">لون المتجر</label>
+  <div class="swatches" id="swatches"></div>
+
+  <label class="fld">حجم الكروت</label>
+  <div class="seg" id="sizes">
+    <button data-v="small">صغير</button>
+    <button data-v="normal">عادي</button>
+    <button data-v="large">كبير</button>
+  </div>
+
+  <label class="fld">العنوان الرئيسي</label>
+  <input type="text" id="thTitle" maxlength="42" />
+
+  <label class="fld">السطر اللي تحته</label>
+  <input type="text" id="thSub" maxlength="70" />
+
+  <label class="fld">إظهار / إخفاء</label>
+  <div class="toggles">
+    <div class="tg"><span>شريط البحث</span><button class="switch" id="tgSearch"></button></div>
+    <div class="tg"><span>أقسام المنتجات</span><button class="switch" id="tgChips"></button></div>
+    <div class="tg"><span>علامة «مبدئي» على الأسعار</span><button class="switch" id="tgTag"></button></div>
+    <div class="tg"><span>شريط المعاينة فوق</span><button class="switch" id="tgBar"></button></div>
+  </div>
+  <p class="hintline">اقفل «مبدئي» وشريط المعاينة لما تحط أسعارك الحقيقية.</p>
+
+  <button class="export" id="export2">نزّل نسخة من المنتجات (products.json)</button>
 </section>
 
 <!-- الطلبات -->
@@ -69,29 +117,20 @@
   </button>
 </div>
 
-<!-- شيت ربط GitHub -->
+<!-- شيت التوكن -->
 <div class="sheet-wrap" id="cfgWrap">
   <div class="sheet form">
     <div class="grab"></div>
-    <h2 style="font-size:17px;margin:0 0 2px">ربط الموقع بحساب GitHub</h2>
-    <p style="font-size:12px;color:#757c87;margin:0 0 4px">مرة واحدة بس. التوكن بيتخزن على جهازك إنت ومش بيتبعت لحد.</p>
+    <h2 style="font-size:17px;margin:0 0 2px">تشغيل النشر بزرار</h2>
+    <p style="font-size:12px;color:#757c87;margin:0 0 4px">الصق التوكن اللي وصلك في اللينك. مرة واحدة بس، وبيتخزن على جهازك إنت.</p>
 
-    <label>اسم حساب GitHub</label>
-    <input type="text" id="cOwner" placeholder="khaled-net-usage-app" dir="ltr" style="text-align:left" />
-
-    <label>اسم الريبو</label>
-    <input type="text" id="cRepo" placeholder="mohandes-store" dir="ltr" style="text-align:left" />
-
-    <label>الفرع (branch)</label>
-    <input type="text" id="cBranch" placeholder="main" dir="ltr" style="text-align:left" />
-
-    <label>التوكن (Fine-grained token)</label>
+    <label>التوكن</label>
     <input type="password" id="cToken" placeholder="github_pat_..." dir="ltr" style="text-align:left" />
 
     <div class="cfg-msg" id="cfgMsg"></div>
 
     <button class="submit" id="cfgSave">حفظ واختبر الاتصال</button>
-    <div class="hint">الصلاحية المطلوبة: Contents — Read and write، على الريبو ده بس.</div>
+    <div class="hint">لو مش عايز تشغّله، استخدم «نزّل نسخة» وابعتلي الملف.</div>
   </div>
 </div>
 
@@ -261,7 +300,9 @@
   const fileInput = document.getElementById("file");
 
   function fillCats() {
-    const cats = Array.from(new Set(products.map((p) => p.category)));
+    const base = (SHOP.categories || []).slice();
+    const extra = Array.from(new Set(products.map((p) => p.category))).filter((c) => base.indexOf(c) < 0);
+    const cats = base.concat(extra);
     const sel = document.getElementById("fCat");
     sel.innerHTML = cats.map((c) => `<option value="${c}">${c}</option>`).join("") +
       '<option value="__new">+ قسم جديد…</option>';
@@ -321,99 +362,86 @@
   };
 
   /* ---------- حالة النشر ---------- */
+  const THEME_KEY = "mohandes_theme_v1";
   const DIRTY_KEY = "mohandes_dirty_v1";
-  const LAST_KEY = "mohandes_last_publish_v1";
+  const LAST_KEY = "mohandes_last_download_v1";
+
   const isDirty = () => { try { return localStorage.getItem(DIRTY_KEY) === "1"; } catch (e) { return false; } };
-  const markDirty = () => { try { localStorage.setItem(DIRTY_KEY, "1"); } catch (e) {} renderPub(); };
-  const clearDirty = () => { try { localStorage.removeItem(DIRTY_KEY); } catch (e) {} };
+  const setDirty = (v) => { try { v ? localStorage.setItem(DIRTY_KEY, "1") : localStorage.removeItem(DIRTY_KEY); } catch (e) {} };
+  const markDirty = () => { setDirty(true); renderPub(); };
+  const stamp = () =>
+    new Date().toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
   function renderPub() {
-    const cfg = getCfg();
     const title = document.getElementById("pubTitle");
     const sub = document.getElementById("pubSub");
     const btn = document.getElementById("pubBtn");
-    if (!cfg) {
-      title.textContent = "لسه مش منشور على النت";
-      sub.textContent = "اربط حساب GitHub مرة واحدة، وبعد كده النشر بزرار";
-      btn.textContent = "ربط ونشر";
+    const cfg = getCfg();
+    const last = (() => { try { return localStorage.getItem(LAST_KEY); } catch (e) { return null; } })();
+
+    if (cfg) {
+      if (isDirty()) {
+        title.textContent = "فيه تعديلات مش منشورة";
+        sub.textContent = "اضغط «نشر» عشان تظهر للزباين على طول";
+        btn.textContent = "نشر على الموقع";
+      } else {
+        title.textContent = "الموقع منشور";
+        sub.textContent = last ? "آخر نشر: " + last : "كل حاجة على الموقع";
+        btn.textContent = "تحديث المنشور";
+      }
       return;
     }
     if (isDirty()) {
-      title.textContent = "فيه تعديلات مش منشورة";
-      sub.textContent = "التعديلات محفوظة عندك بس. اضغط نشر عشان تظهر للزباين.";
-      btn.textContent = "نشر التعديلات";
+      title.textContent = "فيه تعديلات جديدة";
+      sub.textContent = "نزّل الملف وابعتهولي على تليجرام عشان تظهر للزباين";
+      btn.textContent = "نزّل نسخة";
     } else {
-      const last = localStorage.getItem(LAST_KEY);
-      title.textContent = "الموقع متصل ومنشور";
-      sub.textContent = last ? "آخر نشر: " + last : cfg.owner + "/" + cfg.repo;
-      btn.textContent = "تحديث المنشور";
+      title.textContent = "الملف جاهز";
+      sub.textContent = last ? "آخر نسخة نزّلتها: " + last : "نزّل الملف وابعتهولي على تليجرام";
+      btn.textContent = "نزّل نسخة";
     }
   }
 
+  /* ---------- نشر مباشر (لو التوكن متسجل) ---------- */
   async function doPublish() {
     const cfg = getCfg();
     const btn = document.getElementById("pubBtn");
-    if (!cfg) {
-      document.getElementById("cfgWrap").classList.add("open");
-      return;
-    }
     btn.disabled = true;
     const old = btn.textContent;
     btn.textContent = "بينشر…";
     try {
-      const payload = {
-        updatedAt: new Date().toISOString(),
-        products: products.map((p) => ({
-          id: p.id, name: p.name, model: p.model, spec: p.spec,
-          category: p.category, price: p.price,
-          image: p.image,
-          published: p.published,
-        })),
-      };
-      await ghPublish(cfg, payload, "تحديث المنتجات من لوحة التحكم");
-      clearDirty();
-      try {
-        localStorage.setItem(
-          LAST_KEY,
-          new Date().toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
-        );
-      } catch (e) {}
+      await ghPublish(cfg, buildPayload(), "تحديث المتجر من لوحة التحكم");
+      try { localStorage.setItem(LAST_KEY, stamp()); } catch (e) {}
+      setDirty(false);
       renderPub();
       btn.textContent = "اتنشر ✓";
-      setTimeout(() => { btn.textContent = "تحديث المنشور"; btn.disabled = false; }, 2200);
+      setTimeout(() => { btn.disabled = false; renderPub(); }, 2200);
     } catch (err) {
-      btn.textContent = old;
       btn.disabled = false;
-      document.getElementById("cfgMsg").textContent = err.message;
-      document.getElementById("cfgMsg").className = "cfg-msg bad";
+      btn.textContent = old;
+      const msg = document.getElementById("cfgMsg");
+      msg.textContent = err.message;
+      msg.className = "cfg-msg bad";
       document.getElementById("cfgWrap").classList.add("open");
     }
   }
 
-  document.getElementById("pubBtn").onclick = doPublish;
-  document.getElementById("pubbar").addEventListener("dblclick", () => {
-    const cfg = getCfg();
-    if (cfg) {
-      document.getElementById("cOwner").value = cfg.owner;
-      document.getElementById("cRepo").value = cfg.repo;
-      document.getElementById("cBranch").value = cfg.branch || "main";
-      document.getElementById("cToken").value = cfg.token;
-    }
-    document.getElementById("cfgWrap").classList.add("open");
-  });
+  document.getElementById("pubBtn").onclick = () => (getCfg() ? doPublish() : download());
 
+  document.getElementById("pubCfg").onclick = () => {
+    const cfg = getCfg();
+    document.getElementById("cToken").value = cfg ? cfg.token : "";
+    document.getElementById("cfgMsg").textContent = "";
+    document.getElementById("cfgWrap").classList.add("open");
+  };
   document.getElementById("cfgWrap").addEventListener("click", (e) => {
     if (e.target.id === "cfgWrap") e.target.classList.remove("open");
   });
-
   document.getElementById("cfgSave").onclick = async () => {
-    const owner = document.getElementById("cOwner").value.trim();
-    const repo = document.getElementById("cRepo").value.trim();
-    const branch = document.getElementById("cBranch").value.trim() || "main";
     const token = document.getElementById("cToken").value.trim();
     const msg = document.getElementById("cfgMsg");
-    if (!owner || !repo || !token) {
-      msg.textContent = "كمّل الحساب والريبو والتوكن.";
+    if (!token) {
+      msg.textContent = "الصق التوكن الأول.";
       msg.className = "cfg-msg bad";
       return;
     }
@@ -423,47 +451,177 @@
     msg.className = "cfg-msg";
     msg.textContent = "";
     try {
-      const info = await ghCheck({ owner, repo, branch, token });
-      setCfg({ owner, repo, branch, token });
+      const info = await ghCheck(Object.assign({}, GH_DEFAULT, { token }));
+      setCfg({ token });
       msg.className = "cfg-msg good";
       msg.textContent = "تمام، متصل بـ " + info.full_name;
       renderPub();
       setTimeout(() => {
         document.getElementById("cfgWrap").classList.remove("open");
+        btn.disabled = false;
+        btn.textContent = "حفظ واختبر الاتصال";
         doPublish();
-      }, 700);
+      }, 800);
     } catch (err) {
       msg.className = "cfg-msg bad";
       msg.textContent = err.message;
+      btn.disabled = false;
+      btn.textContent = "حفظ واختبر الاتصال";
     }
-    btn.disabled = false;
-    btn.textContent = "حفظ واختبر الاتصال";
   };
 
-  /* ---------- تصدير ملف البيانات ---------- */
-  document.getElementById("export").onclick = () => {
-    const clean = products.map((p) => ({
-      id: p.id, name: p.name, model: p.model, spec: p.spec,
-      category: p.category, price: p.price,
-      image: p.image,
-      published: p.published,
-    }));
-    const body =
-      "const SEED_PRODUCTS = " + JSON.stringify(clean, null, 2) + ";\n";
+  /* ---------- المظهر ---------- */
+  let theme = loadTheme();
+
+  function loadTheme() {
+    try {
+      const t = JSON.parse(localStorage.getItem(THEME_KEY) || "null");
+      if (t && typeof t === "object") return Object.assign({}, DEFAULT_THEME, t);
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_THEME);
+  }
+  function saveTheme() {
+    try { localStorage.setItem(THEME_KEY, JSON.stringify(theme)); } catch (e) {}
+  }
+
+  function hexToRgb(h) {
+    const m = String(h).replace("#", "");
+    const v = m.length === 3 ? m.split("").map((c) => c + c).join("") : m;
+    return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)];
+  }
+  function tint(h, a) {
+    const [r, g, b] = hexToRgb(h);
+    return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+  }
+  function shade(h, f) {
+    const [r, g, b] = hexToRgb(h).map((c) => Math.max(0, Math.min(255, Math.round(c * f))));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+
+  const COLORS = [
+    { v: "#f2811d", n: "برتقالي" },
+    { v: "#2563eb", n: "أزرق" },
+    { v: "#16a34a", n: "أخضر" },
+    { v: "#dc2626", n: "أحمر" },
+    { v: "#7c3aed", n: "بنفسجي" },
+    { v: "#111827", n: "أسود" },
+  ];
+
+  function renderSwatches() {
+    document.getElementById("swatches").innerHTML = COLORS.map(
+      (c) =>
+        '<button class="sw' + (c.v === theme.accent ? " on" : "") + '" data-v="' + c.v +
+        '" style="background:' + c.v + '" aria-label="' + c.n + '"></button>'
+    ).join("");
+  }
+
+  function renderThemeControls() {
+    renderSwatches();
+    document.querySelectorAll("#sizes button").forEach((b) =>
+      b.classList.toggle("on", b.dataset.v === theme.cardSize)
+    );
+    document.getElementById("thTitle").value = theme.title || "";
+    document.getElementById("thSub").value = theme.subtitle || "";
+    const t = (id, on) => document.getElementById(id).classList.toggle("on", !!on);
+    t("tgSearch", theme.showSearch);
+    t("tgChips", theme.showChips);
+    t("tgTag", theme.showPriceTag);
+    t("tgBar", theme.showPreviewBar);
+  }
+
+  function renderPreview() {
+    const pv = document.querySelector(".prev");
+    pv.style.setProperty("--pa", theme.accent);
+    pv.style.setProperty("--pas", tint(theme.accent, 0.14));
+    pv.style.setProperty("--pad", shade(theme.accent, 0.85));
+    document.getElementById("pvTitle").textContent = theme.title || "";
+    document.getElementById("pvSub").textContent = theme.subtitle || "";
+    document.getElementById("pvSearch").style.display = theme.showSearch ? "" : "none";
+    const pvCats = (SHOP.categories || []).slice();
+    document.getElementById("pvChips").innerHTML =
+      '<span class="on">الكل</span>' + pvCats.map((c) => "<span>" + c + "</span>").join("");
+    document.getElementById("pvChips").style.display = theme.showChips ? "" : "none";
+    const g = document.getElementById("pvGrid");
+    g.dataset.size = theme.cardSize;
+    const first = products[0] || { name: "منتج", price: 0, image: "" };
+    const second = products[1] || first;
+    const card = (p) =>
+      '<div class="pvc"><div class="pvi">' + (p.image ? '<img src="' + p.image + '" alt="" />' : "") + "</div>" +
+      '<div class="pvn">' + p.name + '</div><div class="pvp">' + egp(p.price) + " جنيه" +
+      (theme.showPriceTag ? '<i>مبدئي</i>' : "") + "</div>" +
+      '<div class="pvb">اطلب</div></div>';
+    g.innerHTML = card(first) + card(second);
+  }
+
+  function setTheme(patch, redraw) {
+    theme = Object.assign({}, theme, patch);
+    saveTheme();
+    renderThemeControls();
+    renderPreview();
+    markDirty();
+  }
+
+  document.getElementById("swatches").addEventListener("click", (e) => {
+    const b = e.target.closest(".sw");
+    if (b) setTheme({ accent: b.dataset.v });
+  });
+  document.getElementById("sizes").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) setTheme({ cardSize: b.dataset.v });
+  });
+  document.getElementById("thTitle").addEventListener("input", (e) => setTheme({ title: e.target.value }));
+  document.getElementById("thSub").addEventListener("input", (e) => setTheme({ subtitle: e.target.value }));
+  [["tgSearch", "showSearch"], ["tgChips", "showChips"], ["tgTag", "showPriceTag"], ["tgBar", "showPreviewBar"]].forEach(
+    ([id, key]) => {
+      document.getElementById(id).addEventListener("click", () => setTheme({ [key]: !theme[key] }));
+    }
+  );
+
+  /* ---------- تنزيل ملف النشر ---------- */
+  function buildPayload() {
+    return {
+      updatedAt: new Date().toISOString(),
+      theme: theme,
+      products: products.map((p) => ({
+        id: p.id, name: p.name, model: p.model, spec: p.spec,
+        category: p.category, price: p.price,
+        image: p.image, published: p.published,
+      })),
+    };
+  }
+
+  function download() {
+    const body = JSON.stringify(buildPayload(), null, 2);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([body], { type: "text/javascript" }));
-    a.download = "data-products.js";
+    a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+    a.download = "products.json";
     a.click();
-  };
+    try { localStorage.setItem(LAST_KEY, stamp()); } catch (e) {}
+    setDirty(false);
+    renderPub();
+    const btn = document.getElementById("pubBtn");
+    const old = btn.textContent;
+    btn.textContent = "اتنزّل ✓ ابعتهولي";
+    setTimeout(() => { btn.textContent = old === "اتنزّل ✓ ابعتهولي" ? "نزّل نسخة" : old; }, 2500);
+  }
+
+  document.getElementById("pubBtn").onclick = download;
+  document.getElementById("export").onclick = download;
+  document.getElementById("export2").onclick = download;
 
   renderProducts();
   renderOrders();
   stats();
   renderPub();
+  renderThemeControls();
+  renderPreview();
 
-  // ?tab=orders يفتح تاب الطلبات على طول
+  // ?tab=appearance / ?tab=orders يفتحوا التاب على طول
   const t0 = new URLSearchParams(location.search).get("tab");
-  if (t0 === "orders") document.querySelector('.tab[data-tab="orders"]').click();
+  if (t0) {
+    const tb = document.querySelector('.tab[data-tab="' + t0 + '"]');
+    if (tb) tb.click();
+  }
 </script>
 </body>
 </html>

@@ -4,14 +4,15 @@
    ============================================================ */
 
 const CFG_KEY = "mohandes_gh_v1";
+const GH_DEFAULT = { owner: "khaled-net-usage-app", repo: "mohandes-store", branch: "main" };
 const PRODUCTS_PATH = "products.json";
 
 function getCfg() {
   try {
-    return JSON.parse(localStorage.getItem(CFG_KEY) || "null");
-  } catch (e) {
-    return null;
-  }
+    const c = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
+    if (c && c.token) return Object.assign({}, GH_DEFAULT, c);
+  } catch (e) {}
+  return null;
 }
 function setCfg(c) {
   try {
