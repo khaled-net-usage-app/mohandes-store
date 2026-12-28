@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T19:04:21.928Z",
+  "updatedAt": "2026-12-28T19:05:05.368Z",
   "theme": {
     "accent": "#173b56",
     "cardSize": "normal",
@@ -812,93 +812,13 @@
       "published": true
     },
     {
-      "id": "m120",
-      "name": "فلانشه طبق 180",
-      "model": "",
-      "spec": "",
-      "category": "رسيفر ودش",
-      "price": 30,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m121",
-      "name": "كابل تحديث رسيفرات",
-      "model": "",
-      "spec": "",
-      "category": "رسيفر ودش",
-      "price": 60,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m122",
-      "name": "سويتش 8 بورت استعمال بدون شاحن",
-      "model": "",
-      "spec": "",
-      "category": "كمبيوتر وشبكات",
-      "price": 60,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m123",
-      "name": "سويتش 8 بورت استعمال بالشاحن",
-      "model": "",
-      "spec": "",
-      "category": "كمبيوتر وشبكات",
-      "price": 260,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m124",
-      "name": "سويتش lg استيراد بدون شاحن",
-      "model": "",
-      "spec": "",
-      "category": "كمبيوتر وشبكات",
-      "price": 200,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m125",
-      "name": "كلبسات نت rj45",
-      "model": "",
-      "spec": "",
-      "category": "كمبيوتر وشبكات",
-      "price": 2,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m126",
-      "name": "صاموله دش",
-      "model": "",
-      "spec": "",
-      "category": "رسيفر ودش",
-      "price": 2,
-      "image": "",
-      "published": true
-    },
-    {
-      "id": "m127",
-      "name": "سبليتر خط ارضي",
-      "model": "",
-      "spec": "",
-      "category": "رسيفر ودش",
-      "price": 10,
-      "image": "",
-      "published": true
-    },
-    {
       "id": "m128",
       "name": "وصله ارضي متر",
       "model": "",
       "spec": "",
       "category": "رسيفر ودش",
-      "price": 10,
-      "image": "",
+      "price": 20,
+      "image": "data:image/jpeg;base64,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",
       "published": true
     },
     {
