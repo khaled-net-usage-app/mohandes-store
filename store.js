@@ -44,10 +44,12 @@ function egp(n) {
   return Number(n || 0).toLocaleString("en-US");
 }
 
-/* بيانات الموقع المنشورة (لو موجودة). لو مفيش، بنرجع للنسخة المحلية. */
+/* بيانات الموقع المنشورة (لو موجودة). لو مفيش، بنرجع للنسخة المحلية.
+   الملف بقى صغير، فبنخلي المتصفح يستخدم النسخة المخزنة ويطابقها مع السيرفر
+   (لو مفيش تغيير بيرجع ٣٠٤ من غير ما ينزّل حاجة، ولو فيه تغيير بينزل الجديد على طول). */
 async function loadPublished() {
   try {
-    const r = await fetch("products.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch("products.json", { cache: "no-cache" });
     if (!r.ok) return null;
     const j = await r.json();
     if (j && Array.isArray(j.products)) return j;

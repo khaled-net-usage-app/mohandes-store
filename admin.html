@@ -201,9 +201,9 @@
   </div>
 </div>
 
-<script src="data.js?v=8"></script>
-<script src="store.js?v=8"></script>
-<script src="publish.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="store.js?v=9"></script>
+<script src="publish.js?v=9"></script>
 <script>
   let products = loadProducts();
   let orders = loadOrders();
@@ -230,7 +230,7 @@
       .map(
         (p) => `
       <div class="prow${p.published ? "" : " off"}" data-id="${p.id}">
-        <div class="th${p.image ? "" : " empty"}">${p.image ? `<img src="${p.image}" alt="" />` : impPhSvg}</div>
+        <div class="th${p.image ? "" : " empty"}">${p.image ? `<img src="${p.image}" alt="" loading="lazy" decoding="async" />` : impPhSvg}</div>
         <div class="mid">
           <div class="nm">${p.name}</div>
           <div class="sub">${p.category}${p.model ? " · " + p.model : ""}</div>
@@ -396,7 +396,7 @@
     r.onload = () => {
       const im = new Image();
       im.onload = () => {
-        const MAX = 900;
+        const MAX = 800;
         let w = im.naturalWidth, h = im.naturalHeight;
         if (Math.max(w, h) > MAX) {
           const s = MAX / Math.max(w, h);
@@ -410,7 +410,7 @@
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(im, 0, 0, w, h);
-        cb(c.toDataURL("image/jpeg", 0.82));
+        cb(c.toDataURL("image/jpeg", 0.7));
       };
       im.src = r.result;
     };
@@ -526,16 +526,41 @@
   async function doPublish() {
     const cfg = getCfg();
     const btn = document.getElementById("pubBtn");
+    const sub = document.getElementById("pubSub");
     btn.disabled = true;
     const old = btn.textContent;
-    btn.textContent = "بينشر…";
+    let imgFail = 0;
     try {
+      syncPrices();
+
+      /* ١) أي صورة لسه مدمجة جوه المنتج بتترفع ملف في img/ والمنتج بيشاور على الملف.
+         لو صورة فشلت، المنتج بيفضل بصورته المدمجة والمتجر مش بيقف. */
+      const pending = products.filter((p) => isDataImg(p.image));
+      for (let i = 0; i < pending.length; i++) {
+        const p = pending[i];
+        btn.textContent = "بينشر الصور… " + (i + 1) + "/" + pending.length;
+        try {
+          const path = await ghEnsureImage(cfg, p);
+          if (path && path !== p.image) {
+            p.image = path;
+          }
+        } catch (e) {
+          imgFail++;
+        }
+      }
+      if (pending.length) saveProducts(products);
+
+      /* ٢) ملف المنتجات */
+      btn.textContent = "بينشر…";
       await ghPublish(cfg, buildPayload(), "تحديث المتجر من لوحة التحكم");
       try { localStorage.setItem(LAST_KEY, stamp()); } catch (e) {}
       setDirty(false);
       lastError = "";
       renderPub();
-      document.getElementById("pubSub").textContent = "الموقع بياخد دقيقة عشان يتحدّث للزباين";
+      renderProducts();
+      sub.textContent = imgFail
+        ? "اتنشر، بس " + imgFail + " صورة مش اترفعت وفضلت مدمجة — جرّب تنشر تاني."
+        : "الموقع بياخد دقيقة عشان يتحدّث للزباين";
       btn.textContent = "اتنشر ✓";
       setTimeout(() => { btn.disabled = false; renderPub(); }, 2600);
     } catch (err) {

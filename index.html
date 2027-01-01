@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" sizes="32x32" href="fav-32.png" />
 <link rel="apple-touch-icon" href="fav-180.png" />
-<link rel="stylesheet" href="styles.css?v=8" />
+<link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -71,7 +71,7 @@
 <div class="sheet-wrap" id="sheetWrap">
   <div class="sheet" id="sheet">
     <div class="grab"></div>
-    <div class="big"><img id="sImg" alt="" /></div>
+    <div class="big"><img id="sImg" alt="" decoding="async" /></div>
     <h2 id="sName"></h2>
     <p class="m" id="sModel"></p>
     <p class="d" id="sSpec"></p>
@@ -85,8 +85,8 @@
   </div>
 </div>
 
-<script src="data.js?v=8"></script>
-<script src="store.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="store.js?v=9"></script>
 <script>
   let products = [];
   let cat = "الكل";
@@ -163,7 +163,7 @@
       <article class="card" data-id="${p.id}">
         <div class="ph${p.image ? "" : " ph-empty"}">${
           p.image
-            ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+            ? `<img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" />`
             : `<span class="ph-ph">${phSvg}<i>الصورة قريبًا</i></span>`
         }</div>
         <div class="body">
